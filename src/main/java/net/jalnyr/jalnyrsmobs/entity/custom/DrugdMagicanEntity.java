@@ -65,7 +65,7 @@ public class DrugdMagicanEntity extends Internal_Animation_Monster{
             }
 
         });
-        this.goalSelector.addGoal(1, new InternalAttackGoal(this,0,2,0,60,15,4F){
+        this.goalSelector.addGoal(1, new InternalAttackGoal(this,0,2,0,60,15,5F){
             @Override
             public boolean canUse() {
                 return super.canUse() && DrugdMagicanEntity.this.getRandom().nextFloat() * 100.0F < 16f;
@@ -83,7 +83,7 @@ public class DrugdMagicanEntity extends Internal_Animation_Monster{
                 .add(Attributes.FOLLOW_RANGE, 30.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.25F)
                 .add(Attributes.ATTACK_DAMAGE, 2D)
-                .add(Attributes.MAX_HEALTH, 30D)
+                .add(Attributes.MAX_HEALTH, 100D)
                 .add(Attributes.ARMOR, 0)
                 .add(Attributes.ATTACK_SPEED, 1D)
                 .add(Attributes.ATTACK_KNOCKBACK, 1D)
@@ -203,7 +203,7 @@ public class DrugdMagicanEntity extends Internal_Animation_Monster{
         if(this.getAttackState() == 3) {
             if (this.attackTicks == 27) {
                 this.playSound(SoundEvents.EVOKER_CAST_SPELL, 4F, 1.2f);
-                AreaAttack(dis*3f,dis * 4f,200,1.5F,0);
+                AreaAttack(dis*3f,dis * 4f,200,3F,0);
             }
         }
     }

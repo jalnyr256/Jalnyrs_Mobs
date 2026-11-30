@@ -76,7 +76,7 @@ public class DrugdBruteEntity extends Internal_Animation_Monster{
                 .add(Attributes.FOLLOW_RANGE, 30.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.25F)
                 .add(Attributes.ATTACK_DAMAGE, 2D)
-                .add(Attributes.MAX_HEALTH, 30D)
+                .add(Attributes.MAX_HEALTH, 50D)
                 .add(Attributes.ARMOR, 0)
                 .add(Attributes.ATTACK_SPEED, 1D)
                 .add(Attributes.ATTACK_KNOCKBACK, 1D)

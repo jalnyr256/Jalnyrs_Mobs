@@ -2,10 +2,7 @@ package net.jalnyr.jalnyrsmobs;
 
 import com.mojang.logging.LogUtils;
 import net.jalnyr.jalnyrsmobs.entity.ModEntities;
-import net.jalnyr.jalnyrsmobs.entity.client.CorruptedGuardRenderer;
-import net.jalnyr.jalnyrsmobs.entity.client.DrugdBruteRenderer;
-import net.jalnyr.jalnyrsmobs.entity.client.DrugdMagicanRenderer;
-import net.jalnyr.jalnyrsmobs.entity.client.DrugdRenderer;
+import net.jalnyr.jalnyrsmobs.entity.client.*;
 import net.jalnyr.jalnyrsmobs.entity.custom.DrugdBruteEntity;
 import net.jalnyr.jalnyrsmobs.item.ModCreativeModeTabs;
 import net.jalnyr.jalnyrsmobs.item.ModItems;
@@ -84,6 +81,7 @@ public class Jalnyrsmobs
             EntityRenderers.register(ModEntities.DRUGD.get(), DrugdRenderer::new);
             EntityRenderers.register(ModEntities.DRUGD_BRUTE.get(), DrugdBruteRenderer::new);
             EntityRenderers.register(ModEntities.DRUGD_MAGICAN.get(), DrugdMagicanRenderer::new);
+            EntityRenderers.register(ModEntities.DRUGD_MASTER.get(), DrugdMasterRenderer::new);
         }
     }
 }
