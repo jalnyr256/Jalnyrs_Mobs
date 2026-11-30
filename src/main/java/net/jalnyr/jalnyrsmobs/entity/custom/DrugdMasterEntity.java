@@ -4,11 +4,15 @@ import net.jalnyr.jalnyrsmobs.entity.ai.FollowPlayerGoalMagican;
 import net.jalnyr.jalnyrsmobs.entity.ai.FollowPlayerGoalMaster;
 import net.jalnyr.jalnyrsmobs.entity.ai.InternalAttackGoal;
 import net.jalnyr.jalnyrsmobs.sound.ModSounds;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -39,6 +43,8 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
     public AnimationState attack4AnimationState = new AnimationState();
     private int attack_cooldown = 0;
     public static final int ATTACK_COOLDOWN = 160;
+    private final ServerBossEvent bossEvent  = new ServerBossEvent(Component.literal("Drugd Master"),
+            BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS);
 
 
     public int attackDamageModifier = 8;
@@ -53,7 +59,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(2, new FollowPlayerGoalMaster(this, 1D, true));
-        this.goalSelector.addGoal(1, new InternalAttackGoal(this,0,3,0,40,20,5F){
+        this.goalSelector.addGoal(1, new InternalAttackGoal(this,0,3,0,50,20,5F){
             @Override
             public boolean canUse() {
                 return super.canUse() && DrugdMasterEntity.this.getRandom().nextFloat() * 100.0F < 16f;
@@ -165,10 +171,20 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         }
         if (attack_cooldown > 0) attack_cooldown--;
     }
-
+    @Override
+    public void startSeenByPlayer(ServerPlayer pServerPlayer) {
+        super.startSeenByPlayer(pServerPlayer);
+        this.bossEvent.addPlayer(pServerPlayer);
+    }
     public void die(DamageSource p_21014_) {
         super.die(p_21014_);
         this.setAttackState(0);
+    }
+
+    @Override
+    public void stopSeenByPlayer(ServerPlayer pServerPlayer) {
+        super.stopSeenByPlayer(pServerPlayer);
+        this.bossEvent.removePlayer(pServerPlayer);
     }
     public boolean canBePushedByEntity(Entity entity) {
         return false;
@@ -212,6 +228,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
                 AreaAttack(dis*3f,dis * 4f,200,3F,0);
             }
         }
+        this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
     }
     public static void disableShield(Player player, int ticks) {
         if (!player.level().isClientSide) {

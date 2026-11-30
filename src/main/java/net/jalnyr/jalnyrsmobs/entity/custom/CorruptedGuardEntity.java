@@ -1,5 +1,7 @@
 package net.jalnyr.jalnyrsmobs.entity.custom;
 
+import net.jalnyr.jalnyrsmobs.entity.ai.FollowPlayerGoalGuard;
+import net.jalnyr.jalnyrsmobs.entity.ai.FollowPlayerGoalMaster;
 import net.jalnyr.jalnyrsmobs.entity.ai.InternalAttackGoal;
 import net.jalnyr.jalnyrsmobs.entity.ai.InternalStateGoal;
 import net.jalnyr.jalnyrsmobs.sound.ModSounds;
@@ -56,6 +58,7 @@ public class CorruptedGuardEntity extends Internal_Animation_Monster{
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(5, new RandomStrollGoal(this, 1.0D, 80));
         this.goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        this.goalSelector.addGoal(2, new FollowPlayerGoalGuard(this, 1D, true));
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         //x slash
         this.goalSelector.addGoal(1, new InternalAttackGoal(this,0,1,0,40,15,3.6F){
