@@ -1,6 +1,7 @@
 package net.jalnyr.jalnyrsmobs.item;
 
 import net.jalnyr.jalnyrsmobs.Jalnyrsmobs;
+import net.jalnyr.jalnyrsmobs.blocks.ModBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -20,7 +21,11 @@ public class ModCreativeModeTabs {
                         pOutput.accept(ModItems.DRUGD_BRUTE_SCALE.get());
                         pOutput.accept(ModItems.GUARD_FISTS.get());
                         pOutput.accept(ModItems.DRUGD_SPAWN_EGG.get());
+                        pOutput.accept(ModItems.DRUGD_BRUTE_SPAWN_EGG.get());
+                        pOutput.accept(ModItems.DRUGD_MAGICAN_SPAWN_EGG.get());
+                        pOutput.accept(ModItems.DRUGD_MASTER_SPAWN_EGG.get());
                         pOutput.accept(ModItems.CORRUPTED_GUARD_SPAWN_EGG.get());
+                        pOutput.accept(ModBlocks.SWAMPSTONE.get());
                     })
                     .build());
 

@@ -23,6 +23,12 @@ public class ModItems {
             ()-> new ForgeSpawnEggItem(ModEntities.CORRUPTED_GUARD, 0x1e3630, 0xc6d1c5, new Item.Properties()));
     public static final RegistryObject<Item> DRUGD_SPAWN_EGG = ITEMS.register("drugd_spawn_egg",
             ()-> new ForgeSpawnEggItem(ModEntities.DRUGD, 0x1e3630, 0xc6d1c5, new Item.Properties()));
+    public static final RegistryObject<Item> DRUGD_BRUTE_SPAWN_EGG = ITEMS.register("drugd_brute_spawn_egg",
+            ()-> new ForgeSpawnEggItem(ModEntities.DRUGD_BRUTE, 0x1e3630, 0xc6d1c5, new Item.Properties()));
+    public static final RegistryObject<Item> DRUGD_MAGICAN_SPAWN_EGG = ITEMS.register("drugd_magican_spawn_egg",
+            ()-> new ForgeSpawnEggItem(ModEntities.DRUGD_MAGICAN, 0x1e3630, 0xc6d1c5, new Item.Properties()));
+    public static final RegistryObject<Item> DRUGD_MASTER_SPAWN_EGG = ITEMS.register("drugd_master_spawn_egg",
+            ()-> new ForgeSpawnEggItem(ModEntities.DRUGD_MASTER, 0x1e3630, 0xc6d1c5, new Item.Properties()));
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }

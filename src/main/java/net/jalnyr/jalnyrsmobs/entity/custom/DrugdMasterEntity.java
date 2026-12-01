@@ -71,10 +71,10 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
                 return super.canUse() && DrugdMasterEntity.this.getRandom().nextFloat() * 100.0F < 16f;
             }
         });
-        this.goalSelector.addGoal(1, new InternalAttackGoal(this,0,1,0,40,15,5F){
+        this.goalSelector.addGoal(1, new InternalAttackGoal(this,0,1,0,40,20,5F){
             @Override
             public boolean canUse() {
-                return super.canUse() && DrugdMasterEntity.this.getRandom().nextFloat() * 100.0F < 16f;
+                return super.canUse() && DrugdMasterEntity.this.getRandom().nextFloat() * 100.0F < 40f;
             }
         });
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
@@ -217,7 +217,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
             }
         }
         if(this.getAttackState() == 2) {
-            if (this.attackTicks == 20) {
+            if (this.attackTicks == 25) {
                 this.playSound(ModSounds.HIT.get(), 4F, 1.2f);
                 AreaAttack(dis*3f,dis * 4f,200,1.5F,0);
             }

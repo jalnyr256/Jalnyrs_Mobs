@@ -87,7 +87,7 @@ public class DrugdMagicanEntity extends Internal_Animation_Monster{
                 .add(Attributes.ARMOR, 0)
                 .add(Attributes.ATTACK_SPEED, 1D)
                 .add(Attributes.ATTACK_KNOCKBACK, 1D)
-                .add(Attributes.KNOCKBACK_RESISTANCE, 0);
+                .add(Attributes.KNOCKBACK_RESISTANCE, 10);
     }
 
     public @NotNull MobType getMobType() {

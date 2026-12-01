@@ -21,5 +21,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.DRUGD_BRUTE_SCALE.get());
         withExistingParent(ModItems.DRUGD_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(ModItems.CORRUPTED_GUARD_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+        withExistingParent(ModItems.DRUGD_MASTER_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+        withExistingParent(ModItems.DRUGD_BRUTE_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+        withExistingParent(ModItems.DRUGD_MAGICAN_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
     }
 }

@@ -1,6 +1,7 @@
 package net.jalnyr.jalnyrsmobs;
 
 import com.mojang.logging.LogUtils;
+import net.jalnyr.jalnyrsmobs.blocks.ModBlocks;
 import net.jalnyr.jalnyrsmobs.entity.ModEntities;
 import net.jalnyr.jalnyrsmobs.entity.client.*;
 import net.jalnyr.jalnyrsmobs.entity.custom.DrugdBruteEntity;
@@ -42,7 +43,7 @@ public class Jalnyrsmobs
         ModCreativeModeTabs.register(modEventBus);
         modEventBus.addListener(this::commonSetup);
         ModEntities.register(modEventBus);
-
+        ModBlocks.register(modEventBus);
         ModSounds.register(modEventBus);
 
         // Register the item to a creative tab
