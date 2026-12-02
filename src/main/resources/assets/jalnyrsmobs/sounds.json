@@ -1,0 +1,14 @@
+{
+  "attack": {
+    "subtitles": "sounds.jalnyrsmobs.attack",
+    "sounds": [
+      "jalnyrsmobs.attack"
+    ]
+  },
+  "hit": {
+    "subtitles": "sounds.jalnyrsmobs.attack",
+    "sounds": [
+      "jalnyrsmobs:attack"
+    ]
+  }
+}

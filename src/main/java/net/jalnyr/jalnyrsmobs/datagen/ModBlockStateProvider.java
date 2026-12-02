@@ -19,6 +19,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
     @Override
     protected void registerStatesAndModels() {
         blockWithItem(ModBlocks.SWAMPSTONE);
+        blockWithItem(ModBlocks.ALTAR_OF_SWAMPS);
+        blockWithItem(ModBlocks.ALTAR_OF_SWAMPS_LITTLE);
     }
     private void blockWithItem(RegistryObject<Block> blockRegistryObject) {
         simpleBlockWithItem(blockRegistryObject.get(), cubeAll(blockRegistryObject.get()));

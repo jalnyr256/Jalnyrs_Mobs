@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "jalnyrsmobs:block/altar_of_swamps_little"
+  }
+}

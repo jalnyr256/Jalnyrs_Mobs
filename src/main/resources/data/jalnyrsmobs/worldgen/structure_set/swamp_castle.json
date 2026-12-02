@@ -1,0 +1,17 @@
+{
+  "structures": [
+    {
+      "structure": "jalnyrsmobs:swamp_castle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 2185690,
+
+    "spacing": 40,
+
+    "separation": 20,
+
+    "type": "minecraft:random_spread"
+  }
+}

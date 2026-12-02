@@ -152,17 +152,17 @@ public class DrugdBruteEntity extends Internal_Animation_Monster{
     }
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSounds.HIT.get();
+        return null;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource pDamageSource) {
-        return ModSounds.HIT.get();
+        return null;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.HIT.get();
+        return null;
     }
     @Override
     public void aiStep() {

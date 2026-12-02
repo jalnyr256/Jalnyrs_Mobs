@@ -1,4 +1,10 @@
-// 1.20.1	2026-12-01T21:42:23.737352911	Block States: jalnyrsmobs
+// 1.20.1	2026-12-02T14:10:36.001366309	Block States: jalnyrsmobs
+a1c8a957e6181bf603a4c79c6360bb6712f8e435 assets/jalnyrsmobs/blockstates/altar_of_swamps.json
+ac7666ff43fd7494e5744a8f7c1e89e4b06a9e4d assets/jalnyrsmobs/blockstates/altar_of_swamps_little.json
 5e29b28ae0979d51e45e16ae34ad77039d68a4e1 assets/jalnyrsmobs/blockstates/swampstone.json
+5b5b3e605804bcba34e8a9c6a0cc6d51907276e4 assets/jalnyrsmobs/models/block/altar_of_swamps.json
+eb1f27265890d47c93dd6ffbab1538341132ef8a assets/jalnyrsmobs/models/block/altar_of_swamps_little.json
 e63a913d6876e6cab7019a77254efdf9387c0ad1 assets/jalnyrsmobs/models/block/swampstone.json
+126e48218aee7b0f6b8fd7bf4362ac8d4415685e assets/jalnyrsmobs/models/item/altar_of_swamps.json
+64ca4d8159d3fac02775fa48d5a6e969faba3591 assets/jalnyrsmobs/models/item/altar_of_swamps_little.json
 4a7770c112d216f959550968d3d1ab769457a3bd assets/jalnyrsmobs/models/item/swampstone.json

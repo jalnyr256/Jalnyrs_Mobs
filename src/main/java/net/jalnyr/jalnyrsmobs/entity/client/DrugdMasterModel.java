@@ -167,6 +167,7 @@ public class DrugdMasterModel extends HierarchicalModel<DrugdMasterEntity> {
         this.animate(entity.getAnimationState("attack"), DrugdMasterAnimations.STAFF_SWING, ageInTicks, 1f);
         this.animate(entity.getAnimationState("attack2"), DrugdMasterAnimations.STAFF_THROW, ageInTicks, 1f);
         this.animate(entity.getAnimationState("attack3"), DrugdMasterAnimations.STAFF_STOMP, ageInTicks, 1f);
+        this.animate(entity.getAnimationState("attack4"), DrugdMasterAnimations.PRAYING, ageInTicks, 1f);
     }
 
     @Override

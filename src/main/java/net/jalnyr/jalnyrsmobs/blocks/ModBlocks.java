@@ -1,9 +1,12 @@
 package net.jalnyr.jalnyrsmobs.blocks;
 
 import net.jalnyr.jalnyrsmobs.Jalnyrsmobs;
+import net.jalnyr.jalnyrsmobs.blocks.custom.Altar_Of_Swamp;
+import net.jalnyr.jalnyrsmobs.blocks.custom.Altar_Of_Swamp_Little;
 import net.jalnyr.jalnyrsmobs.item.ModItems;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -19,6 +22,10 @@ public class ModBlocks {
 
     public static final RegistryObject<Block> SWAMPSTONE = registerBlock("swampstone",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
+    public static final RegistryObject<Block> ALTAR_OF_SWAMPS = registerBlock("altar_of_swamps",
+            () -> new Altar_Of_Swamp(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
+    public static final RegistryObject<Block> ALTAR_OF_SWAMPS_LITTLE = registerBlock("altar_of_swamps_little",
+            () -> new Altar_Of_Swamp_Little(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
 
     private static <T extends Block>RegistryObject<T> registerBlock(String name, Supplier<T> block) {
         RegistryObject<T> toReturn = BLOCKS.register(name, block);

@@ -2,6 +2,7 @@ package net.jalnyr.jalnyrsmobs;
 
 import com.mojang.logging.LogUtils;
 import net.jalnyr.jalnyrsmobs.blocks.ModBlocks;
+import net.jalnyr.jalnyrsmobs.blocks.entity.ModBlockEntities;
 import net.jalnyr.jalnyrsmobs.entity.ModEntities;
 import net.jalnyr.jalnyrsmobs.entity.client.*;
 import net.jalnyr.jalnyrsmobs.entity.custom.DrugdBruteEntity;
@@ -34,7 +35,7 @@ public class Jalnyrsmobs
     public Jalnyrsmobs(FMLJavaModLoadingContext context)
     {
         IEventBus modEventBus = context.getModEventBus();
-
+        ModBlockEntities.register(modEventBus);
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
         // Register ourselves for server and other game events we are interested in
