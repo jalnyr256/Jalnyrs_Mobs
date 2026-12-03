@@ -3,6 +3,7 @@ package net.jalnyr.jalnyrsmobs.item;
 import net.jalnyr.jalnyrsmobs.Jalnyrsmobs;
 import net.jalnyr.jalnyrsmobs.entity.ModEntities;
 import net.jalnyr.jalnyrsmobs.item.custom.FistItem;
+import net.jalnyr.jalnyrsmobs.item.custom.MasterStaffItem;
 import net.minecraft.world.item.*;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -15,6 +16,8 @@ public class ModItems {
             DeferredRegister.create(ForgeRegistries.ITEMS, Jalnyrsmobs.MOD_ID);
     public static final RegistryObject<Item> GUARD_FISTS = ITEMS.register("guard_fists",
             ()-> new FistItem(Tiers.NETHERITE, 4, -2.4F, new Item.Properties().setNoRepair()));
+    public static final RegistryObject<Item> MASTER_STAFF = ITEMS.register("master_staff",
+            ()-> new MasterStaffItem(Tiers.NETHERITE, 4, -2.4F, new Item.Properties().setNoRepair()));
     public static final RegistryObject<Item> DRUGD_LEG = ITEMS.register("drugd_leg",
             ()-> new Item(new Item.Properties().food(ModFoods.DRUGD_TAIL)));
     public static final RegistryObject<Item> DRUGD_BRUTE_SCALE = ITEMS.register("drugd_brute_scale",

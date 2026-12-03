@@ -1,5 +1,6 @@
 {
   "item.jalnyrsmobs.guard_fists": "Guard Fists",
+  "item.jalnyrsmobs.master_staff": "Master Staff",
   "item.jalnyrsmobs.drugd_leg": "Drugd Leg",
   "item.jalnyrsmobs.drugd_brute_scale": "Drugd Brute Scale",
   "item.jalnyrsmobs.drugd_spawn_egg": "Drugd Spawn Egg",
@@ -12,6 +13,6 @@
 
   "entity.jalnyrsmobs.corrupted_guard": "Corrupted Guard",
   "entity.jalnyrsmobs.drugd": "Drugd",
-  "tooltip.jalnyrsmobs.froststeel.tooltip": "§3Slows down targets",
+  "tooltip.jalnyrsmobs.master_staff.tooltip": "§3The staff of the Drugd Master",
   "creativetab.jalnyrsmobs": "jalnyr's mobs"
 }

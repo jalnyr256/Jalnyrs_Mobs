@@ -19,9 +19,9 @@
       "spawns": [
         {
           "type": "jalnyrsmobs:drugd",
-          "weight": 1,
+          "weight": 10000,
           "minCount": 1,
-          "maxCount": 4
+          "maxCount": 1
         }
       ]
     }

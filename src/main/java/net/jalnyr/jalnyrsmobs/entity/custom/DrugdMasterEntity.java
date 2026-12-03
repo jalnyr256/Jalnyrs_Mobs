@@ -210,7 +210,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
 
     @Override
     protected SoundEvent getHurtSound(DamageSource pDamageSource) {
-        return null;
+        return ModSounds.HIT.get();
     }
 
     @Override
@@ -232,13 +232,13 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         }
         if(this.getAttackState() == 2) {
             if (this.attackTicks == 25) {
-                this.playSound(ModSounds.HIT.get(), 0.5f, 1f);
+                this.playSound(ModSounds.WOOSH.get(), 0.5f, 1f);
                 AreaAttack(dis*5f,dis * 4f,200,1.5F,0);
             }
         }
         if(this.getAttackState() == 3) {
             if (this.attackTicks == 20) {
-                this.playSound(ModSounds.HIT.get(), 0.5f, 1f);
+                this.playSound(ModSounds.STOMP.get(), 0.5f, 1f);
                 AreaAttack(dis*3f,dis * 4f,200,3F,0);
             }
         }

@@ -14,8 +14,8 @@ public class ModSounds {
             DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, Jalnyrsmobs.MOD_ID);
 
     public static final RegistryObject<SoundEvent> HIT = registerSoundEvents("hit");
-    public static final RegistryObject<SoundEvent> ATTACK = registerSoundEvents("attack");
-    public static final RegistryObject<SoundEvent> SAUROSUCHUS_HIT = registerSoundEvents("saurosuchus_hit");
+    public static final RegistryObject<SoundEvent> STOMP = registerSoundEvents("stomp");
+    public static final RegistryObject<SoundEvent> WOOSH = registerSoundEvents("woosh");
 
     public static final ForgeSoundType CORRUPTED_GUARD_SOUNDS = new ForgeSoundType(1f, 1f,
             ModSounds.HIT, ModSounds.HIT, ModSounds.HIT, ModSounds.HIT, ModSounds.HIT);
