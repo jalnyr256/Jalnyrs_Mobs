@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "#x#",
+    " x "
+  ],
+  "key": {
+    "#": {
+      "item": "jalnyrsmobs:drugd_brute_scale"
+    },
+    "x": {
+      "item": "minecraft:stick"
+    }
+  },
+    "result": {
+      "item": "jalnyrsmobs:drugd_staff"
+    }
+}

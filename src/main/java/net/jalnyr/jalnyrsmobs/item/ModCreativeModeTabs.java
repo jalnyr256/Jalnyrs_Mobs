@@ -27,6 +27,7 @@ public class ModCreativeModeTabs {
                         pOutput.accept(ModItems.CORRUPTED_GUARD_SPAWN_EGG.get());
                         pOutput.accept(ModBlocks.SWAMPSTONE.get());
                         pOutput.accept(ModItems.MASTER_STAFF.get());
+                        pOutput.accept(ModItems.DRUGD_STAFF.get());
                     })
                     .build());
 

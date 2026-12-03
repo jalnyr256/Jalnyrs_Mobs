@@ -16,6 +16,8 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> HIT = registerSoundEvents("hit");
     public static final RegistryObject<SoundEvent> STOMP = registerSoundEvents("stomp");
     public static final RegistryObject<SoundEvent> WOOSH = registerSoundEvents("woosh");
+    public static final RegistryObject<SoundEvent> WOOD = registerSoundEvents("wood");
+    public static final RegistryObject<SoundEvent> DEATH = registerSoundEvents("death");
 
     public static final ForgeSoundType CORRUPTED_GUARD_SOUNDS = new ForgeSoundType(1f, 1f,
             ModSounds.HIT, ModSounds.HIT, ModSounds.HIT, ModSounds.HIT, ModSounds.HIT);

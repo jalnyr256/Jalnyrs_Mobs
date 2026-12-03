@@ -25,8 +25,8 @@
           "name": "jalnyrsmobs:drugd_brute_scale"
         }
       ],
-      "rolls": 2.0
+      "rolls": 1.0
     }
   ],
-  "random_sequence": "jalnyrsmobs:entities/drugd"
+  "random_sequence": "jalnyrsmobs:entities/drugd_magican"
 }

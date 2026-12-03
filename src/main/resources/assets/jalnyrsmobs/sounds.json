@@ -16,5 +16,17 @@
     "sounds": [
       "jalnyrsmobs:woosh"
     ]
+  },
+  "wood": {
+    "subtitles": "sounds.jalnyrsmobs.wood",
+    "sounds": [
+      "jalnyrsmobs:wood"
+    ]
+  },
+  "death": {
+    "subtitles": "sounds.jalnyrsmobs.death",
+    "sounds": [
+      "jalnyrsmobs:death"
+    ]
   }
 }

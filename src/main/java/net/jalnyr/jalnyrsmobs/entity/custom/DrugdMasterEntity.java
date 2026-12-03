@@ -215,7 +215,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
 
     @Override
     protected SoundEvent getDeathSound() {
-        return null;
+        return ModSounds.DEATH.get();
     }
     @Override
     public void aiStep() {
@@ -225,26 +225,32 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         float f1 = (float) Math.cos(Math.toRadians(this.getYRot() + 90));
         float f2 = (float) Math.sin(Math.toRadians(this.getYRot() + 90));
         if(this.getAttackState() == 1) {
+            if (this.attackTicks == 15) {
+                this.playSound(ModSounds.WOOD.get(), 1f, 1f);
+            }
             if (this.attackTicks == 20) {
-                this.playSound(ModSounds.HIT.get(), 0.5f, 1f);
                 AreaAttack(dis*3f,dis * 4f,200,3F,0);
             }
         }
         if(this.getAttackState() == 2) {
+            if (this.attackTicks == 15) {
+                this.playSound(ModSounds.WOOSH.get(), 1f, 1f);
+            }
             if (this.attackTicks == 25) {
-                this.playSound(ModSounds.WOOSH.get(), 0.5f, 1f);
                 AreaAttack(dis*5f,dis * 4f,200,1.5F,0);
             }
         }
         if(this.getAttackState() == 3) {
+            if (this.attackTicks == 15) {
+                this.playSound(ModSounds.STOMP.get(), 1f, 1f);
+            }
             if (this.attackTicks == 20) {
-                this.playSound(ModSounds.STOMP.get(), 0.5f, 1f);
                 AreaAttack(dis*3f,dis * 4f,200,3F,0);
             }
         }
         if(this.getAttackState() == 4) {
             if (this.attackTicks == 15) {
-                this.playSound(ModSounds.HIT.get(), 0.5f, 1f);
+                this.playSound(ModSounds.HIT.get(), 1f, 1f);
                 AreaAttack(dis*5f,dis * 4f,200,3F,0);
             }
         }
