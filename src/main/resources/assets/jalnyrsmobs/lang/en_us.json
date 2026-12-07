@@ -14,6 +14,9 @@
 
   "entity.jalnyrsmobs.corrupted_guard": "Corrupted Guard",
   "entity.jalnyrsmobs.drugd": "Drugd",
+  "entity.jalnyrsmobs.drugd_brute": "Drugd Brute",
+  "entity.jalnyrsmobs.drugd_magican": "Drugd Magican",
+  "entity.jalnyrsmobs.drugd_master": "Drugd Master",
   "tooltip.jalnyrsmobs.master_staff.tooltip": "§3The staff of the Drugd Master",
   "creativetab.jalnyrsmobs": "jalnyr's mobs"
 }

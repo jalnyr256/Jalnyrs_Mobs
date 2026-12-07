@@ -226,17 +226,17 @@ public class CorruptedGuardEntity extends Internal_Animation_Monster{
     }
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSounds.HIT.get();
+        return ModSounds.WOOD.get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource pDamageSource) {
-        return ModSounds.HIT.get();
+        return ModSounds.WOOD.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.HIT.get();
+        return ModSounds.WOOD.get();
     }
     @Override
     public void aiStep() {
@@ -248,29 +248,29 @@ public class CorruptedGuardEntity extends Internal_Animation_Monster{
 
         if(this.getAttackState() == 1) {
             if (this.attackTicks == 17) {
-                this.playSound(ModSounds.HIT.get(), 4F, 1.2f);
+                this.playSound(ModSounds.WOOD.get(), 4F, 1.2f);
                 AreaAttack(dis*2f,dis * 3f,200,1.5F,0);
             }
         }
         if(this.getAttackState() == 2) {
             if (this.attackTicks == 20) {
-                this.playSound(ModSounds.HIT.get(), 4F, 1.2f);
+                this.playSound(ModSounds.WOOD.get(), 4F, 1.2f);
                 AreaAttack(dis*2.1f,dis * 3f,200,2.3F,40);
             }
         }
         if(this.getAttackState() == 3) {
             if (this.attackTicks == 20) {
-                this.playSound(ModSounds.HIT.get(), 4F, 1.2f);
+                this.playSound(ModSounds.WOOD.get(), 4F, 1.2f);
                 AreaAttack(dis*3f,dis * 3f,200,3F,80);
             }
         }
         if(this.getAttackState() == 4) {
             if (this.attackTicks == 17) {
-                this.playSound(ModSounds.HIT.get(), 4F, 1.2f);
+                this.playSound(ModSounds.WOOD.get(), 4F, 1.2f);
                 AreaAttack(dis*3f,dis * 3f,200,3F,80);
             }
             if (this.attackTicks == 45) {
-                this.playSound(ModSounds.HIT.get(), 4F, 1.2f);
+                this.playSound(ModSounds.WOOD.get(), 4F, 1.2f);
                 AreaAttack(dis*3f,dis * 3f,200,3F,80);
             }
         }
