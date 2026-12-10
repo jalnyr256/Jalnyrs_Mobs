@@ -226,7 +226,7 @@ public class CorruptedGuardEntity extends Internal_Animation_Monster{
     }
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSounds.WOOD.get();
+        return null;
     }
 
     @Override
@@ -247,30 +247,38 @@ public class CorruptedGuardEntity extends Internal_Animation_Monster{
         float f2 = (float) Math.sin(Math.toRadians(this.getYRot() + 90));
 
         if(this.getAttackState() == 1) {
+            if (this.attackTicks == 13) {
+                this.playSound(ModSounds.WOOD.get(), 1f, 1f);
+            }
             if (this.attackTicks == 17) {
-                this.playSound(ModSounds.WOOD.get(), 4F, 1.2f);
                 AreaAttack(dis*2f,dis * 3f,200,1.5F,0);
             }
         }
         if(this.getAttackState() == 2) {
+            if (this.attackTicks == 15) {
+                this.playSound(ModSounds.WOOD.get(), 1f, 1f);
+            }
             if (this.attackTicks == 20) {
-                this.playSound(ModSounds.WOOD.get(), 4F, 1.2f);
                 AreaAttack(dis*2.1f,dis * 3f,200,2.3F,40);
             }
         }
         if(this.getAttackState() == 3) {
+            if (this.attackTicks == 15) {
+                this.playSound(ModSounds.WOOD.get(), 1f, 1f);
+            }
             if (this.attackTicks == 20) {
-                this.playSound(ModSounds.WOOD.get(), 4F, 1.2f);
                 AreaAttack(dis*3f,dis * 3f,200,3F,80);
             }
         }
         if(this.getAttackState() == 4) {
+            if (this.attackTicks == 15) {
+                this.playSound(ModSounds.WOOD.get(), 1f, 1f);
+            }
             if (this.attackTicks == 17) {
-                this.playSound(ModSounds.WOOD.get(), 4F, 1.2f);
                 AreaAttack(dis*3f,dis * 3f,200,3F,80);
             }
             if (this.attackTicks == 45) {
-                this.playSound(ModSounds.WOOD.get(), 4F, 1.2f);
+                this.playSound(ModSounds.WOOD.get(), 1f, 1f);
                 AreaAttack(dis*3f,dis * 3f,200,3F,80);
             }
         }
