@@ -1,6 +1,5 @@
 package net.jalnyr.jalnyrsmobs.entity.custom;
 
-import net.jalnyr.jalnyrsmobs.entity.ai.FollowPlayerGoalMagican;
 import net.jalnyr.jalnyrsmobs.entity.ai.FollowPlayerGoalMaster;
 import net.jalnyr.jalnyrsmobs.entity.ai.InternalAttackGoal;
 import net.jalnyr.jalnyrsmobs.sound.ModSounds;
@@ -11,7 +10,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
@@ -29,6 +27,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.common.util.ForgeSoundType;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -226,7 +225,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         float f2 = (float) Math.sin(Math.toRadians(this.getYRot() + 90));
         if(this.getAttackState() == 1) {
             if (this.attackTicks == 15) {
-                this.playSound(ModSounds.WOOD.get(), 1f, 1f);
+                this.playSound(ModSounds.WOOD.get(), 1f, 0.5f);
             }
             if (this.attackTicks == 20) {
                 AreaAttack(dis*3f,dis * 4f,200,3F,0);
@@ -250,7 +249,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         }
         if(this.getAttackState() == 4) {
             if (this.attackTicks == 15) {
-                this.playSound(ModSounds.HIT.get(), 1f, 1f);
+                this.playSound(ModSounds.HIT.get(), 1f, 0.5f);
                 AreaAttack(dis*5f,dis * 4f,200,3F,0);
             }
         }

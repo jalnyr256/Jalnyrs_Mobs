@@ -28,5 +28,11 @@
     "sounds": [
       "jalnyrsmobs:death"
     ]
+  },
+  "metal": {
+    "subtitles": "sounds.jalnyrsmobs.metal",
+    "sounds": [
+      "jalnyrsmobs:metal"
+    ]
   }
 }

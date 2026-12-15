@@ -18,9 +18,10 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> WOOSH = registerSoundEvents("woosh");
     public static final RegistryObject<SoundEvent> WOOD = registerSoundEvents("wood");
     public static final RegistryObject<SoundEvent> DEATH = registerSoundEvents("death");
+    public static final RegistryObject<SoundEvent> METAL = registerSoundEvents("metal");
 
-    public static final ForgeSoundType CORRUPTED_GUARD_SOUNDS = new ForgeSoundType(1f, 1f,
-            ModSounds.HIT, ModSounds.HIT, ModSounds.HIT, ModSounds.HIT, ModSounds.HIT);
+    public static final ForgeSoundType DRUGD_MASTER_SOUNDS = new ForgeSoundType(1f, 1f,
+            ModSounds.DEATH, ModSounds.DEATH, ModSounds.DEATH, ModSounds.DEATH, ModSounds.DEATH);
 
     private static RegistryObject<SoundEvent> registerSoundEvents(String name) {
         return SOUND_EVENTS.register(name, ()-> SoundEvent.createVariableRangeEvent(new ResourceLocation(Jalnyrsmobs.MOD_ID, name)));
