@@ -262,6 +262,8 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         if(this.getAttackState() == 4) {
             if (this.attackTicks == 13) {
                 this.playSound(ModSounds.HIT.get(), 1f, 0.5f);
+            }
+            if (this.attackTicks == 18) {
                 AreaAttack(dis*5f,dis * 4f,200,3F,0);
             }
         }
