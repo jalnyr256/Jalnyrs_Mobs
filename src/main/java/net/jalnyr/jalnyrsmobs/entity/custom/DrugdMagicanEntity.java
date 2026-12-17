@@ -133,7 +133,7 @@ public class DrugdMagicanEntity extends Internal_Animation_Monster{
     protected void defineSynchedData() {
         super.defineSynchedData();
     }
-
+    @Override
     public boolean isAlliedTo(Entity entityIn) {
         if (entityIn == this) {
             return true;

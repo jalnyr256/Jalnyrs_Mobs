@@ -28,8 +28,10 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.scores.Team;
 import net.minecraftforge.common.util.ForgeSoundType;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -151,6 +153,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         super.defineSynchedData();
     }
 
+    @Override
     public boolean isAlliedTo(Entity entityIn) {
         if (entityIn == this) {
             return true;
@@ -162,9 +165,6 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
             return false;
         }
     }
-
-
-
     public void stopAllAnimationStates() {
         this.idleAnimationState.stop();
         this.attackAnimationState.stop();
@@ -247,7 +247,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
             if (this.attackTicks == 15) {
                 this.playSound(ModSounds.WOOSH.get(), 1f, 1f);
             }
-            if (this.attackTicks == 25) {
+            if (this.attackTicks == 22) {
                 AreaAttack(dis*5f,dis * 4f,200,1.5F,0);
             }
         }
@@ -255,7 +255,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
             if (this.attackTicks == 13) {
                 this.playSound(ModSounds.STOMP.get(), 1f, 1f);
             }
-            if (this.attackTicks == 20) {
+            if (this.attackTicks == 17) {
                 AreaAttack(dis*3f,dis * 4f,200,3F,0);
             }
         }

@@ -71,6 +71,7 @@ public class DrugdEntity extends Animal {
                 .add(Attributes.MOVEMENT_SPEED, 0.1D)
                 .add(Attributes.FOLLOW_RANGE, 10D);
     }
+    @Override
     public boolean isAlliedTo(Entity entityIn) {
         if (entityIn == this) {
             return true;
