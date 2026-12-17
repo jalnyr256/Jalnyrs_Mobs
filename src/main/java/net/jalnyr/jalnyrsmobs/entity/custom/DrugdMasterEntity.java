@@ -3,6 +3,7 @@ package net.jalnyr.jalnyrsmobs.entity.custom;
 import net.jalnyr.jalnyrsmobs.entity.ai.FollowPlayerGoalMaster;
 import net.jalnyr.jalnyrsmobs.entity.ai.InternalAttackGoal;
 import net.jalnyr.jalnyrsmobs.sound.ModSounds;
+import net.jalnyr.jalnyrsmobs.util.ModTags;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -150,6 +151,17 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         super.defineSynchedData();
     }
 
+    public boolean isAlliedTo(Entity entityIn) {
+        if (entityIn == this) {
+            return true;
+        } else if (super.isAlliedTo(entityIn)) {
+            return true;
+        } else if (entityIn.getType().is(ModTags.TEAM_DRUGD)) {
+            return this.getTeam() == null && entityIn.getTeam() == null;
+        } else {
+            return false;
+        }
+    }
 
 
 
@@ -224,7 +236,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         float f1 = (float) Math.cos(Math.toRadians(this.getYRot() + 90));
         float f2 = (float) Math.sin(Math.toRadians(this.getYRot() + 90));
         if(this.getAttackState() == 1) {
-            if (this.attackTicks == 15) {
+            if (this.attackTicks == 12) {
                 this.playSound(ModSounds.WOOD.get(), 1f, 0.5f);
             }
             if (this.attackTicks == 20) {
@@ -240,7 +252,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
             }
         }
         if(this.getAttackState() == 3) {
-            if (this.attackTicks == 15) {
+            if (this.attackTicks == 13) {
                 this.playSound(ModSounds.STOMP.get(), 1f, 1f);
             }
             if (this.attackTicks == 20) {
@@ -248,7 +260,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
             }
         }
         if(this.getAttackState() == 4) {
-            if (this.attackTicks == 15) {
+            if (this.attackTicks == 13) {
                 this.playSound(ModSounds.HIT.get(), 1f, 0.5f);
                 AreaAttack(dis*5f,dis * 4f,200,3F,0);
             }

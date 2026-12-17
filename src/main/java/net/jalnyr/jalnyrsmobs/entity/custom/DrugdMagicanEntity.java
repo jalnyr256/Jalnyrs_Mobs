@@ -4,6 +4,7 @@ import net.jalnyr.jalnyrsmobs.entity.ai.FollowPlayerGoal;
 import net.jalnyr.jalnyrsmobs.entity.ai.FollowPlayerGoalMagican;
 import net.jalnyr.jalnyrsmobs.entity.ai.InternalAttackGoal;
 import net.jalnyr.jalnyrsmobs.sound.ModSounds;
+import net.jalnyr.jalnyrsmobs.util.ModTags;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.particle.ParticleProvider;
@@ -133,7 +134,17 @@ public class DrugdMagicanEntity extends Internal_Animation_Monster{
         super.defineSynchedData();
     }
 
-
+    public boolean isAlliedTo(Entity entityIn) {
+        if (entityIn == this) {
+            return true;
+        } else if (super.isAlliedTo(entityIn)) {
+            return true;
+        } else if (entityIn.getType().is(ModTags.TEAM_DRUGD)) {
+            return this.getTeam() == null && entityIn.getTeam() == null;
+        } else {
+            return false;
+        }
+    }
 
 
     public void stopAllAnimationStates() {

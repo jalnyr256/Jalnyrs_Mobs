@@ -18,6 +18,7 @@ public class ModBlockLootTables extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.SWAMPSTONE.get());
         this.dropSelf(ModBlocks.ALTAR_OF_SWAMPS.get());
         this.dropSelf(ModBlocks.ALTAR_OF_SWAMPS_LITTLE.get());
+        this.dropSelf(ModBlocks.ALTAR_OF_GUARD.get());
     }
 
     @Override

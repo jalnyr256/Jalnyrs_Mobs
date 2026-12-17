@@ -1,5 +1,6 @@
 package net.jalnyr.jalnyrsmobs.entity.custom;
 
+import net.jalnyr.jalnyrsmobs.util.ModTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -70,7 +71,17 @@ public class DrugdEntity extends Animal {
                 .add(Attributes.MOVEMENT_SPEED, 0.1D)
                 .add(Attributes.FOLLOW_RANGE, 10D);
     }
-
+    public boolean isAlliedTo(Entity entityIn) {
+        if (entityIn == this) {
+            return true;
+        } else if (super.isAlliedTo(entityIn)) {
+            return true;
+        } else if (entityIn.getType().is(ModTags.TEAM_DRUGD)) {
+            return this.getTeam() == null && entityIn.getTeam() == null;
+        } else {
+            return false;
+        }
+    }
     public boolean isPushedByFluid() {
         return true;
     }

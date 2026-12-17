@@ -3,6 +3,7 @@ package net.jalnyr.jalnyrsmobs.entity.custom;
 import net.jalnyr.jalnyrsmobs.entity.ai.FollowPlayerGoal;
 import net.jalnyr.jalnyrsmobs.entity.ai.InternalAttackGoal;
 import net.jalnyr.jalnyrsmobs.sound.ModSounds;
+import net.jalnyr.jalnyrsmobs.util.ModTags;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -114,7 +115,17 @@ public class DrugdBruteEntity extends Internal_Animation_Monster{
         super.defineSynchedData();
     }
 
-
+    public boolean isAlliedTo(Entity entityIn) {
+        if (entityIn == this) {
+            return true;
+        } else if (super.isAlliedTo(entityIn)) {
+            return true;
+        } else if (entityIn.getType().is(ModTags.TEAM_DRUGD)) {
+            return this.getTeam() == null && entityIn.getTeam() == null;
+        } else {
+            return false;
+        }
+    }
 
 
     public void stopAllAnimationStates() {
