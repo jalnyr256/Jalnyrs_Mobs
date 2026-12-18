@@ -19,6 +19,7 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> WOOD = registerSoundEvents("wood");
     public static final RegistryObject<SoundEvent> DEATH = registerSoundEvents("death");
     public static final RegistryObject<SoundEvent> METAL = registerSoundEvents("metal");
+    public static final RegistryObject<SoundEvent> BOSS_MUSIC = registerSoundEvents("boss_music");
 
     public static final ForgeSoundType DRUGD_MASTER_SOUNDS = new ForgeSoundType(1f, 1f,
             ModSounds.DEATH, ModSounds.DEATH, ModSounds.DEATH, ModSounds.DEATH, ModSounds.DEATH);

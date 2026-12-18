@@ -1,5 +1,8 @@
 package net.jalnyr.jalnyrsmobs.entity.custom;
 
+import net.jalnyr.jalnyrsmobs.Jalnyrsmobs;
+import net.jalnyr.jalnyrsmobs.message.MessageMusic;
+import net.jalnyr.jalnyrsmobs.sound.ModSounds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
@@ -19,6 +22,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.network.PacketDistributor;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -45,9 +49,6 @@ public class Animation_Monsters extends Monster implements Enemy {
     }
 
 
-    public void tick() {
-        super.tick();
-    }
 
     @Override
     public void handleEntityEvent(byte id) {
@@ -89,6 +90,16 @@ public class Animation_Monsters extends Monster implements Enemy {
     protected boolean canPlayMusic() {
         return !isSilent() && getTarget() instanceof Player && getTarget() !=null && this.getTarget().isAlive();
     }
+    public void tick() {
+        super.tick();
+        if (!level().isClientSide && getBossMusic() != null) {
+            if (canPlayMusic() && this.getBossMusic() != null) {
+                Jalnyrsmobs.NETWORK_WRAPPER.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> this), new MessageMusic(this.getId(), true));
+            } else {
+                Jalnyrsmobs.NETWORK_WRAPPER.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> this), new MessageMusic(this.getId(), false));
+            }
+        }
+    }
 
     @Override
     protected void tickDeath() {
@@ -98,7 +109,6 @@ public class Animation_Monsters extends Monster implements Enemy {
     public SoundEvent getBossMusic() {
         return null;
     }
-
 
     public int deathtimer(){
         return 20;
@@ -119,8 +129,6 @@ public class Animation_Monsters extends Monster implements Enemy {
     @Override
     public void die(DamageSource cause) // TODO copy from entityLiving
     {
-
-
         if (net.minecraftforge.common.ForgeHooks.onLivingDeath(this, cause)) return;
         if (!this.isRemoved() && !this.dead) {
             Entity entity = cause.getEntity();
@@ -152,6 +160,7 @@ public class Animation_Monsters extends Monster implements Enemy {
     }
 
     protected void AfterDefeatBoss(@Nullable LivingEntity p_21269_) {
+        Jalnyrsmobs.NETWORK_WRAPPER.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> this), new MessageMusic(this.getId(), false));
     }
 
 

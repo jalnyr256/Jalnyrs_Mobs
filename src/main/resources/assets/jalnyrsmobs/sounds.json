@@ -34,5 +34,15 @@
     "sounds": [
       "jalnyrsmobs:metal"
     ]
+  },
+  "boss_music": {
+    "subtitles": "sounds.jalnyrsmobs.boss_music",
+    "sounds": [
+      {
+        "name": "jalnyrsmobs:boss_music",
+        "stream": true
+      },
+      "jalnyrsmobs:boss_music"
+    ]
   }
 }

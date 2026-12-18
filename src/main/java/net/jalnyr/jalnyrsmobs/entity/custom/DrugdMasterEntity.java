@@ -2,6 +2,7 @@ package net.jalnyr.jalnyrsmobs.entity.custom;
 
 import net.jalnyr.jalnyrsmobs.entity.ai.FollowPlayerGoalMaster;
 import net.jalnyr.jalnyrsmobs.entity.ai.InternalAttackGoal;
+import net.jalnyr.jalnyrsmobs.sound.BossMusicPlayer;
 import net.jalnyr.jalnyrsmobs.sound.ModSounds;
 import net.jalnyr.jalnyrsmobs.util.ModTags;
 import net.minecraft.network.chat.Component;
@@ -43,6 +44,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
     public AnimationState attack2AnimationState = new AnimationState();
     public AnimationState attack3AnimationState = new AnimationState();
     public AnimationState attack4AnimationState = new AnimationState();
+    private boolean music = true;
     private int attack_cooldown = 0;
     public static final int ATTACK_COOLDOWN = 160;
     private final ServerBossEvent bossEvent  = new ServerBossEvent(Component.literal("Drugd Master"),
@@ -165,6 +167,17 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
             return false;
         }
     }
+    @Override
+    protected boolean canPlayMusic() {
+        return music;
+    }
+
+
+    @Override
+    public SoundEvent getBossMusic() {
+        return ModSounds.BOSS_MUSIC.get();
+    }
+
     public void stopAllAnimationStates() {
         this.idleAnimationState.stop();
         this.attackAnimationState.stop();
@@ -204,6 +217,8 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
     public void die(DamageSource p_21014_) {
         super.die(p_21014_);
         this.setAttackState(0);
+        BossMusicPlayer.stopBossMusic(this);
+        music = false;
     }
 
     @Override
@@ -220,12 +235,12 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
     }
 
     @Override
-    protected SoundEvent getHurtSound(DamageSource pDamageSource) {
+    protected @NotNull SoundEvent getHurtSound(DamageSource pDamageSource) {
         return ModSounds.HIT.get();
     }
 
     @Override
-    protected SoundEvent getDeathSound() {
+    protected @NotNull SoundEvent getDeathSound() {
         return ModSounds.DEATH.get();
     }
     @Override
@@ -237,7 +252,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         float f2 = (float) Math.sin(Math.toRadians(this.getYRot() + 90));
         if(this.getAttackState() == 1) {
             if (this.attackTicks == 12) {
-                this.playSound(ModSounds.WOOD.get(), 1f, 0.5f);
+                this.playSound(ModSounds.WOOD.get(), 2f, 0.5f);
             }
             if (this.attackTicks == 20) {
                 AreaAttack(dis*3f,dis * 4f,200,3F,0);
@@ -245,7 +260,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         }
         if(this.getAttackState() == 2) {
             if (this.attackTicks == 15) {
-                this.playSound(ModSounds.WOOSH.get(), 1f, 1f);
+                this.playSound(ModSounds.WOOSH.get(), 2f, 1f);
             }
             if (this.attackTicks == 22) {
                 AreaAttack(dis*5f,dis * 4f,200,1.5F,0);
@@ -253,7 +268,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         }
         if(this.getAttackState() == 3) {
             if (this.attackTicks == 13) {
-                this.playSound(ModSounds.STOMP.get(), 1f, 1f);
+                this.playSound(ModSounds.STOMP.get(), 2f, 1f);
             }
             if (this.attackTicks == 17) {
                 AreaAttack(dis*3f,dis * 4f,200,3F,0);
@@ -261,7 +276,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         }
         if(this.getAttackState() == 4) {
             if (this.attackTicks == 13) {
-                this.playSound(ModSounds.HIT.get(), 1f, 0.5f);
+                this.playSound(ModSounds.HIT.get(), 2f, 0.5f);
             }
             if (this.attackTicks == 18) {
                 AreaAttack(dis*5f,dis * 4f,200,3F,0);
