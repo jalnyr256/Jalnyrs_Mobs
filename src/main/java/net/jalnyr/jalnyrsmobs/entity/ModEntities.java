@@ -26,7 +26,7 @@ public class ModEntities {
                     .sized(1f, 1f).build("drugd_brute"));
     public static final RegistryObject<EntityType<DrugdMagicanEntity>> DRUGD_MAGICAN =
             ENTITY_TYPES.register("drugd_magican", ()-> EntityType.Builder.of(DrugdMagicanEntity::new, MobCategory.MONSTER)
-                    .sized(2f, 2f).build("drugd_magican"));
+                    .sized(2f, 3f).build("drugd_magican"));
     public static final RegistryObject<EntityType<DrugdMasterEntity>> DRUGD_MASTER =
             ENTITY_TYPES.register("drugd_master", ()-> EntityType.Builder.of(DrugdMasterEntity::new, MobCategory.MONSTER)
                     .sized(2f, 3f).build("drugd_master"));

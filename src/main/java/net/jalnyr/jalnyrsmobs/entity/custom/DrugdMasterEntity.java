@@ -44,6 +44,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
     public AnimationState attack2AnimationState = new AnimationState();
     public AnimationState attack3AnimationState = new AnimationState();
     public AnimationState attack4AnimationState = new AnimationState();
+    public AnimationState pushAnimationState = new AnimationState();
     private boolean music = true;
     private int attack_cooldown = 0;
     public static final int ATTACK_COOLDOWN = 160;
@@ -64,6 +65,12 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(2, new FollowPlayerGoalMaster(this, 1D, true));
         this.goalSelector.addGoal(1, new InternalAttackGoal(this,0,3,0,40,20,6F){
+            @Override
+            public boolean canUse() {
+                return super.canUse() && DrugdMasterEntity.this.getRandom().nextFloat() * 100.0F < 16f;
+            }
+        });
+        this.goalSelector.addGoal(1, new InternalAttackGoal(this,0,5,0,40,20,6F){
             @Override
             public boolean canUse() {
                 return super.canUse() && DrugdMasterEntity.this.getRandom().nextFloat() * 100.0F < 16f;
@@ -120,7 +127,10 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
             return this.attack3AnimationState;
         } else if (input == "attack4") {
             return this.attack4AnimationState;
-        }else {
+        }else if (input == "attack5") {
+            return this.pushAnimationState;
+        }
+        else {
             return new AnimationState();
         }
     }
@@ -143,6 +153,10 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
                 case 4 -> {
                     this.stopAllAnimationStates();
                     this.attack4AnimationState.startIfStopped(this.tickCount);
+                }
+                case 5 -> {
+                    this.stopAllAnimationStates();
+                    this.pushAnimationState.startIfStopped(this.tickCount);
                 }
             }
         }
@@ -167,16 +181,6 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
             return false;
         }
     }
-    @Override
-    protected boolean canPlayMusic() {
-        return music;
-    }
-
-
-    @Override
-    public SoundEvent getBossMusic() {
-        return ModSounds.BOSS_MUSIC.get();
-    }
 
     public void stopAllAnimationStates() {
         this.idleAnimationState.stop();
@@ -184,6 +188,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         this.attack2AnimationState.stop();
         this.attack3AnimationState.stop();
         this.attack4AnimationState.stop();
+        this.pushAnimationState.stop();
     }
 
 
@@ -192,6 +197,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         this.attack2AnimationState.start(this.tickCount);
         this.attack3AnimationState.start(this.tickCount);
         this.attack4AnimationState.start(this.tickCount);
+        this.pushAnimationState.start(this.tickCount);
     }
 
     public boolean doHurtTarget(Entity p_219472_) {
@@ -244,6 +250,17 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
         return ModSounds.DEATH.get();
     }
     @Override
+    protected boolean canPlayMusic() {
+        return music;
+    }
+
+
+    @Override
+    public SoundEvent getBossMusic() {
+        return null;
+    }
+
+    @Override
     public void aiStep() {
         super.aiStep();
         float dis = this.getBbWidth();
@@ -280,6 +297,17 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
             }
             if (this.attackTicks == 18) {
                 AreaAttack(dis*5f,dis * 4f,200,3F,0);
+            }
+        }
+        if(this.getAttackState() == 5) {
+            if (this.attackTicks == 13) {
+                this.playSound(ModSounds.HIT.get(), 2f, 0.5f);
+            }
+            if (this.attackTicks == 18) {
+                this.push(f1 * 1.5, 0, f2 * 1.5);
+            }
+            if (this.attackTicks == 21) {
+                AreaAttack(dis*4f,dis * 3f,200,3F,0);
             }
         }
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
