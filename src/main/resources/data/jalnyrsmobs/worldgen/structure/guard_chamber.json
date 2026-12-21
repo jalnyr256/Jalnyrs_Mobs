@@ -17,12 +17,6 @@
     "monster": {
       "bounding_box": "piece",
       "spawns": [
-        {
-          "type": "jalnyrsmobs:corrupted_guard",
-          "weight": 1,
-          "minCount": 1,
-          "maxCount": 4
-        }
       ]
     }
   }

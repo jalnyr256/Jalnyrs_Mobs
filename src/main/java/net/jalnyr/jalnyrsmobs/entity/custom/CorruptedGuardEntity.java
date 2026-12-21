@@ -267,6 +267,7 @@ public class CorruptedGuardEntity extends Internal_Animation_Monster{
                 this.playSound(ModSounds.WOOD.get(), 1f, 0.5f);
             }
             if (this.attackTicks == 20) {
+                EarthQuake(6);
                 AreaAttack(dis*3f,dis * 3f,200,3F,80);
             }
         }
@@ -315,6 +316,24 @@ public class CorruptedGuardEntity extends Internal_Animation_Monster{
                     if (entityHit.isDamageSourceBlocked(damagesource) && entityHit instanceof Player player && shieldbreakticks > 0) {
                         disableShield(player, shieldbreakticks);
                     }
+                }
+            }
+        }
+    }
+    private void launch(LivingEntity e, boolean huge) {
+
+        double d0 = e.getX() - this.getX();
+        double d1 = e.getZ() - this.getZ();
+        double d2 = Math.max(d0 * d0 + d1 * d1, 0.001D);
+        float f = huge ? 2F : 0.5F;
+        e.push(d0 / d2 * f, huge ? 0.5D : 0.2F, d1 / d2 * f);
+    }
+
+    private void EarthQuake(float grow) {
+        if (!this.level().isClientSide) {
+            for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(grow))) {
+                if (!isAlliedTo(entity) && !(entity instanceof DrugdMasterEntity) && entity != this) {
+                    launch(entity, true);
                 }
             }
         }

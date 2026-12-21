@@ -5,6 +5,8 @@ import net.jalnyr.jalnyrsmobs.entity.ai.InternalAttackGoal;
 import net.jalnyr.jalnyrsmobs.sound.BossMusicPlayer;
 import net.jalnyr.jalnyrsmobs.sound.ModSounds;
 import net.jalnyr.jalnyrsmobs.util.ModTags;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -12,6 +14,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
@@ -267,6 +270,10 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
 
         float f1 = (float) Math.cos(Math.toRadians(this.getYRot() + 90));
         float f2 = (float) Math.sin(Math.toRadians(this.getYRot() + 90));
+        double theta = (yBodyRot) * (Math.PI / 180);
+        theta += Math.PI / 2;
+        double vecX = Math.cos(theta);
+        double vecZ = Math.sin(theta);
         if(this.getAttackState() == 1) {
             if (this.attackTicks == 12) {
                 this.playSound(ModSounds.WOOD.get(), 2f, 0.5f);
@@ -289,6 +296,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
             }
             if (this.attackTicks == 17) {
                 AreaAttack(dis*3f,dis * 4f,200,3F,0);
+                this.EarthQuake(4);
             }
         }
         if(this.getAttackState() == 4) {
@@ -297,6 +305,7 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
             }
             if (this.attackTicks == 18) {
                 AreaAttack(dis*5f,dis * 4f,200,3F,0);
+                repelEntities(1, 1, 1, 10);
             }
         }
         if(this.getAttackState() == 5) {
@@ -346,5 +355,27 @@ public class DrugdMasterEntity extends Internal_Animation_Monster{
                 }
             }
         }
+    }
+    private void launch(LivingEntity e, boolean huge) {
+
+        double d0 = e.getX() - this.getX();
+        double d1 = e.getZ() - this.getZ();
+        double d2 = Math.max(d0 * d0 + d1 * d1, 0.001D);
+        float f = huge ? 2F : 0.5F;
+        e.push(d0 / d2 * f, huge ? 0.5D : 0.2F, d1 / d2 * f);
+    }
+
+    private void EarthQuake(float grow) {
+        if (!this.level().isClientSide) {
+            for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(grow))) {
+                if (!isAlliedTo(entity) && !(entity instanceof DrugdMasterEntity) && entity != this) {
+                    launch(entity, true);
+                }
+            }
+        }
+    }
+    @Override
+    protected void repelEntities(float x, float y, float z, float radius) {
+        super.repelEntities(x, y, z, radius);
     }
 }
