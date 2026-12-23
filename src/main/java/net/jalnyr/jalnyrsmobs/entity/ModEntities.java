@@ -30,6 +30,9 @@ public class ModEntities {
     public static final RegistryObject<EntityType<DrugdMasterEntity>> DRUGD_MASTER =
             ENTITY_TYPES.register("drugd_master", ()-> EntityType.Builder.of(DrugdMasterEntity::new, MobCategory.MONSTER)
                     .sized(2f, 3f).build("drugd_master"));
+    public static final RegistryObject<EntityType<FallenEyeEntity>> FALLEN_EYE =
+            ENTITY_TYPES.register("fallen_eye", ()-> EntityType.Builder.of(FallenEyeEntity::new, MobCategory.MONSTER)
+                    .sized(2f, 3f).build("fallen_eye"));
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);
     }

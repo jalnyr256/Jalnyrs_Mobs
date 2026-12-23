@@ -105,6 +105,7 @@ public class Jalnyrsmobs
             EntityRenderers.register(ModEntities.DRUGD_BRUTE.get(), DrugdBruteRenderer::new);
             EntityRenderers.register(ModEntities.DRUGD_MAGICAN.get(), DrugdMagicanRenderer::new);
             EntityRenderers.register(ModEntities.DRUGD_MASTER.get(), DrugdMasterRenderer::new);
+            EntityRenderers.register(ModEntities.FALLEN_EYE.get(), FallenEyeRenderer::new);
         }
     }
     private void setup(final FMLCommonSetupEvent event) {

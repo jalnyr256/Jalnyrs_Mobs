@@ -17,6 +17,7 @@ public class ModEventBusClientEvents {
         event.registerLayerDefinition(ModModelLayers.DRUGD_BRUTE_LAYER, DrugdBruteModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.DRUGD_MAGICAN_LAYER, DrugdMagicanModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.DRUGD_MASTER_LAYER, DrugdMasterModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.FALLEN_EYE_LAYER, FallenEyeModel::createBodyLayer);
     }
 
 
